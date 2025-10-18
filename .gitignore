@@ -1,16 +1,16 @@
 # Godot 4+ specific ignores
-.godot/
-.nomedia
+gj-plus-project/.godot/
+gj-plus-project/.nomedia
 
 # Godot-specific ignores
-.import/
-export.cfg
-export_credentials.cfg
+gj-plus-project/.import/
+gj-plus-project/export.cfg
+gj-plus-project/export_credentials.cfg
 
 # Imported translations (automatically generated from CSV files)
-*.translation
+gj-plus-project/*.translation
 
 # Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
+gj-plus-project/.mono/
+gj-plus-project/data_*/
+gj-plus-project/mono_crash.*.json
