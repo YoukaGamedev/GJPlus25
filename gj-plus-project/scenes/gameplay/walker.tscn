@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bfadypbga3wuv"]
+
+[ext_resource type="PackedScene" uid="uid://x2dddjmcnk1h" path="res://scenes/gameplay/obstacle_car.tscn" id="1_mhlm8"]
+
+[node name="Walker" instance=ExtResource("1_mhlm8")]

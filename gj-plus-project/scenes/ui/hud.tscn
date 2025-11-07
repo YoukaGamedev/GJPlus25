@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c02jibb46v1mj"]
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="Label" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -63.0
+offset_top = 8.0
+offset_bottom = 31.0
+grow_horizontal = 2
+scale = Vector2(2, 2)
+size_flags_horizontal = 4
+text = "Level 00"
+
+[node name="Pause" type="Button" parent="."]
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(2, 2)
+text = "Pause"

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cxgbsmyls1tmw"]
+
+[node name="ResultScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -61.99994
+offset_right = -111.0
+offset_bottom = -38.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+text = "Lose/Win"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -519.5
+offset_top = 118.0
+offset_right = -256.5
+offset_bottom = 158.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+
+[node name="MainMenuBack" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "Back To Main Menu"
+
+[node name="Retry" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "Retry"
+
+[node name="Next" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+text = "Next"
