@@ -21,4 +21,7 @@ shape = SubResource("ConvexPolygonShape3D_xkeat")
 [node name="Path3D" type="Path3D" parent="."]
 curve = SubResource("Curve3D_duj4f")
 
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

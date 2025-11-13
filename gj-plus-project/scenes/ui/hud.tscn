@@ -1,6 +1,9 @@
-[gd_scene format=3 uid="uid://c02jibb46v1mj"]
+[gd_scene load_steps=2 format=3 uid="uid://c02jibb46v1mj"]
+
+[ext_resource type="Script" uid="uid://cyfacqhrkhckc" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
 
 [node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_0mwgc")
 
 [node name="Label" type="Label" parent="."]
 texture_filter = 1
@@ -11,12 +14,20 @@ offset_left = -63.0
 offset_top = 8.0
 offset_bottom = 31.0
 grow_horizontal = 2
-scale = Vector2(2, 2)
+scale = Vector2(1.7, 1.7)
 size_flags_horizontal = 4
 text = "Level 00"
 
+[node name="Panel" type="Panel" parent="Label"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = -3.529419
+offset_right = 65.882324
+offset_bottom = 25.882353
+
 [node name="Pause" type="Button" parent="."]
+visible = false
 offset_right = 8.0
 offset_bottom = 8.0
-scale = Vector2(2, 2)
+scale = Vector2(1.7, 1.7)
 text = "Pause"

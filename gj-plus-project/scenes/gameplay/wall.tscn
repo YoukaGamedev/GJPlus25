@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://co58a3cawaomc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7i4wu"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7i4wu"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[node name="Wall" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(17, 0, 0, 0, 3, 0, 0, 0, 0.4, 0, 0, 0)
+mesh = SubResource("BoxMesh_7i4wu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(17, 0, 0, 0, 3, 0, 0, 0, 0.4, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_7i4wu")
