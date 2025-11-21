@@ -1,8 +1,0 @@
-[gd_scene load_steps=3 format=3 uid="uid://j5l64lbetxob"]
-
-[ext_resource type="Script" uid="uid://cop1m3vjb34sm" path="res://scripts/obstacles/obstacle_spawner.gd" id="1_rv5bd"]
-[ext_resource type="PackedScene" uid="uid://x2dddjmcnk1h" path="res://scenes/gameplay/obstacle_car.tscn" id="2_t80y2"]
-
-[node name="ObstacleSpawner" type="Node3D"]
-script = ExtResource("1_rv5bd")
-obstacle_scene = ExtResource("2_t80y2")

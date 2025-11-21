@@ -1,33 +1,37 @@
-[gd_scene load_steps=2 format=3 uid="uid://c02jibb46v1mj"]
+[gd_scene load_steps=2 format=3 uid="uid://cpshjt0av7igp"]
 
-[ext_resource type="Script" uid="uid://cyfacqhrkhckc" path="res://scenes/ui/hud.gd" id="1_0mwgc"]
+[ext_resource type="Script" uid="uid://d2jmulql85ep7" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_0mwgc")
 
-[node name="Label" type="Label" parent="."]
-texture_filter = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -63.0
-offset_top = 8.0
-offset_bottom = 31.0
+[node name="HUDContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-scale = Vector2(1.7, 1.7)
-size_flags_horizontal = 4
-text = "Level 00"
+grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="Label"]
-show_behind_parent = true
-layout_mode = 0
-offset_left = -3.529419
-offset_right = 65.882324
-offset_bottom = 25.882353
+[node name="HeightLabel" type="Label" parent="HUDContainer"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 187.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 32
+text = "Height: 0 m"
 
-[node name="Pause" type="Button" parent="."]
-visible = false
-offset_right = 8.0
-offset_bottom = 8.0
-scale = Vector2(1.7, 1.7)
-text = "Pause"
+[node name="WaterProgress" type="ProgressBar" parent="HUDContainer"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -30.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 100.0

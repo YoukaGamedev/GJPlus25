@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://13by5qlv01mf"]
+
+[ext_resource type="PackedScene" uid="uid://blmpdeirodyy4" path="res://scenes/objects/platform.tscn" id="1_ksju7"]
+[ext_resource type="PackedScene" uid="uid://cpshjt0av7igp" path="res://scenes/ui/hud.tscn" id="1_oc4kc"]
+[ext_resource type="PackedScene" uid="uid://di3hy7j5rnhaw" path="res://scenes/objects/building.tscn" id="1_x42e6"]
+[ext_resource type="PackedScene" uid="uid://dllgh4g2dwfhn" path="res://scenes/player/Player.tscn" id="2_6iamk"]
+[ext_resource type="PackedScene" uid="uid://bnx1avlugo5c6" path="res://scenes/objects/buildingV2.tscn" id="2_6761a"]
+[ext_resource type="PackedScene" uid="uid://c05q8bpmy6i3q" path="res://scenes/objects/tsunami_water.tscn" id="5_6761a"]
+[ext_resource type="PackedScene" uid="uid://bfqwj0jmjnxkl" path="res://scenes/helikopter.tscn" id="6_sk5k4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u6i3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ksju7"]
+sky_material = SubResource("ProceduralSkyMaterial_7u6i3")
+
+[sub_resource type="Environment" id="Environment_6iamk"]
+background_mode = 2
+sky = SubResource("Sky_ksju7")
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_7u6i3"]
+size = Vector3(20, 0.2, 100)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oc4kc"]
+points = PackedVector3Array(10, 0.1, 50, 10, -0.1, 50, 10, 0.1, -50, -10, 0.1, 50, -10, -0.1, 50, 10, -0.1, -50, -10, 0.1, -50, -10, -0.1, -50)
+
+[node name="Level" type="Node3D"]
+
+[node name="HUD" parent="." instance=ExtResource("1_oc4kc")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_6iamk")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Building" parent="Buildings" instance=ExtResource("1_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95354, 11.274376)
+
+[node name="Building2" parent="Buildings" instance=ExtResource("1_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95354, 21.513786)
+
+[node name="Building4" parent="Buildings" instance=ExtResource("1_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.95354, 40.6919)
+
+[node name="Building5" parent="Buildings" instance=ExtResource("1_x42e6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44357395, 4.985058)
+
+[node name="Building3" parent="Buildings" instance=ExtResource("2_6761a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4741163, 30.957294)
+
+[node name="Platforms" type="Node3D" parent="."]
+
+[node name="Platform" parent="Platforms" instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.637529, 16.191334)
+
+[node name="Platform2" parent="Platforms" instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.603178, 26.572155)
+
+[node name="Platform3" parent="Platforms" instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.040744, 35.981705)
+
+[node name="Platform4" parent="Platforms" instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1313696, 7.738619)
+
+[node name="Platform5" parent="Platforms" instance=ExtResource("1_ksju7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.706544, 1.7386189)
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_7u6i3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground/MeshInstance3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/MeshInstance3D/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_oc4kc")
+
+[node name="Player" parent="." instance=ExtResource("2_6iamk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="TsunamiWater" parent="." instance=ExtResource("5_6761a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="Helikopter" parent="." instance=ExtResource("6_sk5k4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.68763, 11.240194)
