@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://njl0o4qgvdhl"]
+
+[ext_resource type="Script" uid="uid://bfueqd6ejmnt6" path="res://scripts/objects/fall_building.gd" id="1_6jjtm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pjcqv"]
+size = Vector3(3, 7, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pjcqv"]
+points = PackedVector3Array(-1.5, -3.5, -1.5, -1.5, -3.5, 1.5, -1.5, 3.5, -1.5, 1.5, -3.5, -1.5, 1.5, -3.5, 1.5, -1.5, 3.5, 1.5, 1.5, 3.5, -1.5, 1.5, 3.5, 1.5)
+
+[node name="FallBuilding" type="StaticBody3D"]
+script = ExtResource("1_6jjtm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_pjcqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_pjcqv")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_pjcqv")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_trigger_body_entered"]

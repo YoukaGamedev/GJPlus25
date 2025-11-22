@@ -1,0 +1,20 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://csy3p52gli63r"]
+
+[ext_resource type="FontFile" uid="uid://qnpq3hl2bd3c" path="res://assets/fonts/Bangers-Regular.ttf" id="1_tsq1m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfuvf"]
+bg_color = Color(0.41725737, 0.41725743, 0.41725728, 1)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsq1m"]
+bg_color = Color(0.93770707, 0.0028280425, 0.0015501953, 1)
+shadow_size = 2
+
+[resource]
+ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
+ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
+ProgressBar/constants/outline_size = 3
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/fonts/font = ExtResource("1_tsq1m")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_nfuvf")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_tsq1m")

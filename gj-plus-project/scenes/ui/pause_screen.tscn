@@ -1,0 +1,81 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1u5ou7q1u4ic"]
+
+[ext_resource type="Script" uid="uid://d23upfkdbc3uc" path="res://scripts/ui/pause_screen.gd" id="1_milqs"]
+[ext_resource type="Theme" uid="uid://vbcoy0s5evp7" path="res://resources/Themes/label.tres" id="2_fvuwu"]
+[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_xceqw"]
+
+[node name="PauseScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_milqs")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.20784314)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -193.5
+offset_right = 70.0
+offset_bottom = -118.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_fvuwu")
+theme_override_font_sizes/font_size = 70
+text = "Pause"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.0
+offset_top = -68.0
+offset_right = 5.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+theme_override_constants/separation = 15
+
+[node name="Resume" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_xceqw")
+text = "Resume"
+
+[node name="Restart" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_xceqw")
+text = "Restart"
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_xceqw")
+text = "Settings"
+
+[node name="MainMenu" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_xceqw")
+text = "Main Menu"
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_mainmenu_pressed"]

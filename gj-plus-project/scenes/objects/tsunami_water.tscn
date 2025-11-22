@@ -18,3 +18,5 @@ mesh = SubResource("BoxMesh_ou0cm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("ConvexPolygonShape3D_4ghq6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

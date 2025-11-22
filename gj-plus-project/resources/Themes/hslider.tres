@@ -1,0 +1,51 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://bilw7rohxsoa"]
+
+[ext_resource type="Texture2D" uid="uid://cuchk6womd45w" path="res://assets/icons/play_circle_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="1_17b3v"]
+[ext_resource type="Texture2D" uid="uid://c6yaneqq4d7kj" path="res://assets/icons/step_out_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="2_yl25y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u40gq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18xl0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_74oru"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.62719697, 0.9897129, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[resource]
+HSlider/constants/center_grabber = 0
+HSlider/constants/grabber_offset = 0
+HSlider/constants/tick_offset = 8
+HSlider/icons/grabber = ExtResource("1_17b3v")
+HSlider/icons/grabber_disabled = ExtResource("1_17b3v")
+HSlider/icons/grabber_highlight = ExtResource("1_17b3v")
+HSlider/icons/tick = ExtResource("2_yl25y")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_u40gq")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_18xl0")
+HSlider/styles/slider = SubResource("StyleBoxFlat_74oru")

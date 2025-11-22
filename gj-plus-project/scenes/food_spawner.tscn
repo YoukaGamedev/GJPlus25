@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://tjddgphrlai8"]
+
+[ext_resource type="Script" uid="uid://c2awl5grppwj4" path="res://scripts/food_spawner.gd" id="1_w7gxa"]
+[ext_resource type="PackedScene" uid="uid://sod7p0nllydg" path="res://scenes/objects/food.tscn" id="2_q4xlj"]
+
+[node name="FoodSpawner" type="Node3D"]
+script = ExtResource("1_w7gxa")
+food_scenes = Array[PackedScene]([ExtResource("2_q4xlj")])

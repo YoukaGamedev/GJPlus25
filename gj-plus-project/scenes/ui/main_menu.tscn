@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://owsvhj3lbwv0"]
+[gd_scene load_steps=5 format=3 uid="uid://owsvhj3lbwv0"]
 
 [ext_resource type="Script" uid="uid://bv4eg0ycmwyv1" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
+[ext_resource type="Theme" uid="uid://vbcoy0s5evp7" path="res://resources/Themes/label.tres" id="2_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://c1i27bfhe2di7" path="res://assets/images/Over Field 2025-11-09 15-58-02.png" id="2_m1kxf"]
+[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_m1kxf"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -11,7 +14,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_sl1te")
 
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m1kxf")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -25,19 +38,28 @@ offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(2, 2)
+theme_override_constants/separation = 18
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("2_1g8jr")
 text = "Judul game"
 
 [node name="StartButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_m1kxf")
 text = "Start game"
 
 [node name="SettingsButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_m1kxf")
 text = "Settings"
 
 [node name="ExitButton" type="Button" parent="VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("3_m1kxf")
 text = "Exit game"
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_pressed"]

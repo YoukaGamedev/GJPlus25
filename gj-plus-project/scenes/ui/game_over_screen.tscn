@@ -1,4 +1,10 @@
-[gd_scene format=3 uid="uid://bmpiw3sqsy8fc"]
+[gd_scene load_steps=6 format=3 uid="uid://bmpiw3sqsy8fc"]
+
+[ext_resource type="Script" uid="uid://5smupui6x3g2" path="res://scripts/ui/game_over_screen.gd" id="1_dnrai"]
+[ext_resource type="Theme" uid="uid://vbcoy0s5evp7" path="res://resources/Themes/label.tres" id="2_ndg0r"]
+[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="2_sopbp"]
+[ext_resource type="Texture2D" uid="uid://r8hsgnhb47km" path="res://assets/icons/replay_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="3_bllgf"]
+[ext_resource type="Texture2D" uid="uid://kdh4pqv46sr7" path="res://assets/icons/house_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" id="5_q5i70"]
 
 [node name="GameOverScreen" type="Control"]
 layout_mode = 3
@@ -7,6 +13,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_dnrai")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.20784314)
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -15,41 +31,44 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -190.0
+offset_top = -212.0
+offset_right = 178.0
+offset_bottom = -116.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 70
+theme = ExtResource("2_ndg0r")
+theme_override_font_sizes/font_size = 90
 text = "Game over"
+horizontal_alignment = 1
 
-[node name="Restart" type="Button" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -122.0
-offset_top = 101.0
-offset_right = -114.0
-offset_bottom = 109.0
+offset_left = -295.0
+offset_top = -20.0
+offset_right = -39.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(2.3, 2.3)
+theme_override_constants/separation = 30
+
+[node name="Restart" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_sopbp")
 text = "Restart"
+icon = ExtResource("3_bllgf")
 
-[node name="MainMenu" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 37.0
-offset_top = 87.5
-offset_right = 133.0
-offset_bottom = 118.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MainMenu" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_sopbp")
 text = "Main Menu"
+icon = ExtResource("5_q5i70")
+
+[connection signal="pressed" from="HBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
