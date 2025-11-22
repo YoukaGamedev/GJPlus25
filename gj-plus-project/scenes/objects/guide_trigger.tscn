@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctigjhlh0fswd"]
+
+[ext_resource type="Script" uid="uid://s1qjygm6vfda" path="res://scripts/objects/guide_trigger.gd" id="1_fodvm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ignp"]
+size = Vector3(3, 3, 3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5ignp"]
+points = PackedVector3Array(1.5, 1.5, 1.5, 1.5, 1.5, -1.5, -1.5, 1.5, 1.5, 1.5, -1.5, 1.5, 1.5, -1.5, -1.5, -1.5, 1.5, -1.5, -1.5, -1.5, 1.5, -1.5, -1.5, -1.5)
+
+[node name="GuideTrigger" type="Area3D"]
+script = ExtResource("1_fodvm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_5ignp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_5ignp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

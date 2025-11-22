@@ -25,6 +25,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://scenes/game_manager.tscn"
 LoadingManager="*res://scripts/loading_manager.gd"
+GuideManager="*res://guide_manager.gd"
 
 [display]
 

@@ -1,15 +1,18 @@
-[gd_scene load_steps=16 format=3 uid="uid://13by5qlv01mf"]
+[gd_scene load_steps=19 format=3 uid="uid://13by5qlv01mf"]
 
+[ext_resource type="Script" uid="uid://buj4hevradnuk" path="res://scripts/levels/level_1.gd" id="1_excbq"]
 [ext_resource type="PackedScene" uid="uid://blmpdeirodyy4" path="res://scenes/objects/platform.tscn" id="1_ksju7"]
 [ext_resource type="PackedScene" uid="uid://ci0k0obdnl8wv" path="res://scenes/ui/hud_container.tscn" id="1_s8va5"]
 [ext_resource type="PackedScene" uid="uid://di3hy7j5rnhaw" path="res://scenes/objects/building.tscn" id="1_x42e6"]
 [ext_resource type="PackedScene" uid="uid://dllgh4g2dwfhn" path="res://scenes/player/Player.tscn" id="2_6iamk"]
 [ext_resource type="PackedScene" uid="uid://bnx1avlugo5c6" path="res://scenes/objects/buildingV2.tscn" id="2_6761a"]
+[ext_resource type="PackedScene" uid="uid://bh4137tqiq0gv" path="res://scenes/ui/guide.tscn" id="3_dnkej"]
 [ext_resource type="PackedScene" uid="uid://njl0o4qgvdhl" path="res://scenes/objects/fall_building.tscn" id="4_dga24"]
 [ext_resource type="PackedScene" uid="uid://c05q8bpmy6i3q" path="res://scenes/objects/tsunami_water.tscn" id="5_6761a"]
 [ext_resource type="PackedScene" uid="uid://dfleedfdvj1wd" path="res://scenes/debris_spawner.tscn" id="5_s8va5"]
 [ext_resource type="PackedScene" uid="uid://bfqwj0jmjnxkl" path="res://scenes/helikopter.tscn" id="6_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://tjddgphrlai8" path="res://scenes/food_spawner.tscn" id="7_qxy0u"]
+[ext_resource type="PackedScene" uid="uid://ctigjhlh0fswd" path="res://scenes/objects/guide_trigger.tscn" id="9_iav0o"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u6i3"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -31,8 +34,11 @@ data = PackedVector3Array(-10, 5, 50, 10, 5, 50, -10, -5, 50, 10, 5, 50, 10, -5,
 
 [node name="Level 1" type="Node3D"]
 process_mode = 1
+script = ExtResource("1_excbq")
 
 [node name="HUDContainer" parent="." instance=ExtResource("1_s8va5")]
+
+[node name="Guide2" parent="." instance=ExtResource("3_dnkej")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8660254, -0.35355338, 0.35355338, 0, 0.70710677, 0.70710677, -0.5, -0.6123724, 0.6123724, 0, 0, 0)
@@ -97,6 +103,12 @@ mesh = SubResource("BoxMesh_7u6i3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/MeshInstance3D/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_s8va5")
+
+[node name="Guide" type="Node3D" parent="."]
+
+[node name="GuideTrigger" parent="Guide" instance=ExtResource("9_iav0o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.9409385, 4.6751323)
+guide_id = "jump"
 
 [node name="Player" parent="." groups=["game_manager"] instance=ExtResource("2_6iamk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
