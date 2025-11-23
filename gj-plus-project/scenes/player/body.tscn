@@ -1,9 +1,10 @@
-[gd_scene load_steps=51 format=4 uid="uid://c3wsy40dhenh5"]
+[gd_scene load_steps=52 format=4 uid="uid://c3wsy40dhenh5"]
 
 [ext_resource type="Script" uid="uid://b6pkjf0ym0wx1" path="res://scripts/player/body.gd" id="1_es5nh"]
 [ext_resource type="Material" uid="uid://dow6lwdbcglj0" path="res://resources/materials/skin.tres" id="2_k4eon"]
 [ext_resource type="Material" uid="uid://7qhd0q1c2g0n" path="res://resources/materials/short.tres" id="3_3xrr4"]
 [ext_resource type="Material" uid="uid://dva4e4k3pog1x" path="res://resources/materials/tshirt.tres" id="4_e47ks"]
+[ext_resource type="AudioStream" uid="uid://b2unexwsurtfw" path="res://assets/audio/JUMP.mp3" id="5_3xrr4"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_o3xfe"]
 _surfaces = [{
@@ -3197,3 +3198,8 @@ skeleton = NodePath("")
 libraries = {
 &"": SubResource("AnimationLibrary_0n6vj")
 }
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_3xrr4")
+volume_db = 10.0
+bus = &"SFX"

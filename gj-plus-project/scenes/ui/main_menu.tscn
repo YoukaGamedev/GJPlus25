@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://owsvhj3lbwv0"]
+[gd_scene load_steps=16 format=4 uid="uid://owsvhj3lbwv0"]
 
 [ext_resource type="Script" uid="uid://bv4eg0ycmwyv1" path="res://scripts/ui/main_menu.gd" id="1_sl1te"]
 [ext_resource type="Texture2D" uid="uid://dxg0bq847h7xh" path="res://assets/images/bg ui ux.png" id="2_q85j6"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://dlydxwhio15p3" path="res://assets/images/MAIN MENU/PLAY (13).png" id="7_8ekit"]
 [ext_resource type="Texture2D" uid="uid://dexy1373vuntw" path="res://assets/images/MAIN MENU/PLAY (14).png" id="8_n4uci"]
 [ext_resource type="Texture2D" uid="uid://npupywmqxm26" path="res://assets/images/MAIN MENU/PLAY (15).png" id="9_877pj"]
-[ext_resource type="PackedScene" uid="uid://ckorh8mslu5u0" path="res://scenes/ui/credit.tscn" id="10_7suek"]
 [ext_resource type="AudioStream" uid="uid://bqsr0rwhdxx0y" path="res://assets/audio/casual-click-pop-ui-3-262120.mp3" id="10_8g5eo"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayp64"]
@@ -129,9 +128,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_y1h5l")
 layout_mode = 2
 theme = ExtResource("3_m1kxf")
 theme_override_styles/normal = SubResource("StyleBoxTexture_pw24t")
-
-[node name="Credit" parent="." instance=ExtResource("10_7suek")]
-layout_mode = 1
 
 [node name="BG" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamMP3_q85j6")

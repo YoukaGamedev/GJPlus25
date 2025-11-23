@@ -1,6 +1,7 @@
-[gd_scene load_steps=212 format=4 uid="uid://bfqwj0jmjnxkl"]
+[gd_scene load_steps=213 format=4 uid="uid://bfqwj0jmjnxkl"]
 
 [ext_resource type="Script" uid="uid://t3ade6i2w5m3" path="res://scripts/helikopter.gd" id="1_cug2u"]
+[ext_resource type="AudioStream" uid="uid://nykyj67f1u53" path="res://assets/audio/game-bonus-144751.mp3" id="2_fl06c"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nchtq"]
 resource_name = "body"
@@ -3683,6 +3684,21 @@ shadow_mesh = SubResource("ArrayMesh_luvns")
 [sub_resource type="BoxShape3D" id="BoxShape3D_cug2u"]
 size = Vector3(3.7497559, 4.084053, 11.594971)
 
+[sub_resource type="Animation" id="Animation_fl06c"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HELICOPTER/uploads_files_1839214_helicopter_001:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_cug2u"]
 resource_name = "baling"
 loop_mode = 1
@@ -3697,21 +3713,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 6.2831855, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_fl06c"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HELICOPTER/uploads_files_1839214_helicopter_001:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-1.5707964, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_w5dgg"]
@@ -4230,3 +4231,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_w5dgg")
 }
 autoplay = "baling"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_fl06c")

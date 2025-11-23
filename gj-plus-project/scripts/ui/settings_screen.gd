@@ -73,6 +73,7 @@ func _on_graphics_selected(index):
 
 # ============= BUTTON BACK ======================
 func _on_back_pressed():
+	
 	hide_settings()
 
 

@@ -33,16 +33,24 @@ var current_jump_velocity: float
 # --- References ---
 @onready var body: Node3D = $Body
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
+@onready var sounnd: AudioStreamPlayer = $Sounnd
 
 # --- Flip Smooth ---
 var target_scale_z := 1.0
 var flip_speed := 10.0
+
+var jumpSound := preload("res://assets/audio/JUMP.mp3")
+
 
 func _ready():
 	health = max_health
 	stamina = 10  # mulai dari 0
 	current_speed = base_speed
 	current_jump_velocity = base_jump_velocity
+
+func play_sfx(stream: AudioStream):
+	sounnd.stream = stream
+	sounnd.play()
 
 func _physics_process(delta):
 	if is_ledge_grabbing:
@@ -132,6 +140,7 @@ func handle_input(delta):
 		# hanya boleh lompat jika stamina > 0 (atau bisa sesuaikan)
 		if stamina > 0:
 			velocity.y = current_jump_velocity
+			play_sfx(jumpSound)
 			# bisa potong stamina saat lompat, misalnya:
 			#stamina = max(stamina - 10, 0)
 		else:

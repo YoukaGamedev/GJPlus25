@@ -8,6 +8,7 @@ extends Control
 var settings_screen     # referensi SettingsScreen (dari HUD)
 
 func _ready():
+	Engine.time_scale = 1
 	visible = false  # disembunyikan dulu
 
 	# cari settings screen di HUD
@@ -44,7 +45,7 @@ func _on_resume_pressed():
 # =====================================
 func _on_restart_pressed():
 	Engine.time_scale = 1
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	visible = false
 	LoadingManager.change_scene("level_1")
 
@@ -54,6 +55,7 @@ func _on_restart_pressed():
 func _on_settings_pressed():
 	if settings_screen:
 		settings_screen.show_settings()
+		Engine.time_scale = 0
 		visible = false    # sembunyikan pause saat settings terbuka
 	else:
 		push_warning("Settings screen belum di-instantiate!")
@@ -64,6 +66,6 @@ func _on_settings_pressed():
 # =====================================
 func _on_mainmenu_pressed():
 	Engine.time_scale = 1
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	visible = false
 	LoadingManager.change_scene("main_menu")

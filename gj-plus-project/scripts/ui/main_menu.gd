@@ -4,19 +4,19 @@ extends Control
 @onready var settings_button  = $VBoxContainer/SettingsButton
 @onready var exit_button      = $VBoxContainer/ExitButton
 @onready var menu: VBoxContainer = $VBoxContainer
-@onready var credit: Control = $Credit
+
 
 # Load SettingsScreen
 var settings_scene := preload("res://scenes/ui/settings_screen.tscn")
+var credit := preload("res://scenes/ui/credit.tscn")
 var settings_screen   # instance
+var creditScene
 var  ui_layer
 
 
 func _ready():
 	start_button.grab_focus()
 	Engine.time_scale = 1
-	
-	credit.visible = false
 	
 	start_button.pressed.connect(_on_start_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
@@ -48,4 +48,9 @@ func _on_exit_pressed():
 
 func _on_credit_button_pressed() -> void:
 	$Button.play()
-	credit.visible = true
+	if not creditScene:
+		creditScene = credit.instantiate()
+		creditScene.add_to_group("credit")
+		ui_layer.add_child(creditScene)
+		
+	creditScene.show_settings()

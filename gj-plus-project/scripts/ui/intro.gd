@@ -5,4 +5,4 @@ func _ready():
 	await get_tree().create_timer(6). timeout
 	$AnimationPlayer.play("fade out")
 	await get_tree().create_timer(6). timeout
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/desk.tscn")

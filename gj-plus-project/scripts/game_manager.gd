@@ -14,7 +14,6 @@ var win_scene := preload("res://scenes/ui/win_screen.tscn")
 var pause_scene := preload("res://scenes/ui/pause_screen.tscn")
 var settings_screen = preload("res://scenes/ui/settings_screen.tscn").instantiate()
 var hud = preload("res://scenes/ui/hud.tscn").instantiate()
-#var hudContainer = preload("res://scenes/ui/hud_container.tscn").instantiate()
 
 var ui_layer
 var pause_screen_instance
@@ -22,7 +21,7 @@ var pause_screen_instance
 
 func _ready():
 	add_to_group("game_manager")
-	_validate_player()
+	#_validate_player()
 	
 	add_child(hud)
 	ui_layer = get_tree().get_first_node_in_group("hud")
@@ -43,11 +42,9 @@ func _ready():
 
 
 func _process(delta):
-	if is_game_over:
-		return
 
-	if not player:
-		_validate_player()
+	#if not player:
+		#_validate_player()
 
 	if player:
 		current_height = player.position.y
@@ -135,7 +132,7 @@ func update_hud():
 # ======================================================
 #           PLAYER VALIDATION
 # ======================================================
-func _validate_player():
-	player = get_tree().get_first_node_in_group("player")
-	if not player:
-		print("Warning: Player not found!")
+#func _validate_player():
+	#player = get_tree().get_first_node_in_group("player")
+	#if not player:
+		#print("Warning: Player not found!")

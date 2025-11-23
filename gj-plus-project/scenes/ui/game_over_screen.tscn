@@ -76,5 +76,7 @@ layout_mode = 2
 theme = ExtResource("2_sopbp")
 theme_override_styles/normal = SubResource("StyleBoxTexture_oa60g")
 
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
 [connection signal="pressed" from="HBoxContainer/Restart" to="." method="_on_restart_pressed"]
 [connection signal="pressed" from="HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]

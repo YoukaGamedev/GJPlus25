@@ -2,10 +2,14 @@ extends Control
 
 @onready var restart_button: Button = $HBoxContainer/Restart
 @onready var main_menu_button: Button = $HBoxContainer/MainMenu
+@onready var sound: AudioStreamPlayer = $Sound
+
+var loseSound := preload("res://assets/audio/negative_beeps-6008.mp3")
 
 func _ready():
 	# Sembunyikan UI saat awal
 	visible = true
+	Engine.time_scale = 1
 
 	# Sambungkan tombol
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -14,10 +18,14 @@ func _ready():
 	# Dengarkan sinyal dari GameManager
 	GameManager.player_died.connect(show_game_over)
 
+func play_sfx(stream: AudioStream):
+	sound.stream = stream
+	sound.play()
 
 func show_game_over():
 	visible = true    # tampilkan overlay
-	get_tree().paused = true   # pause game agar tidak bergerak
+	play_sfx(loseSound)
+	Engine.time_scale = 0
 
 
 func _on_restart_pressed():

@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://v8uda1kihl4"]
+[gd_scene load_steps=3 format=3 uid="uid://v8uda1kihl4"]
 
 [ext_resource type="PackedScene" uid="uid://csva5x1symxi" path="res://scenes/ui/intro.tscn" id="1_ck0p0"]
+[ext_resource type="Script" uid="uid://dkwrvmxjuoee8" path="res://scripts/ui/desk.gd" id="2_ck0p0"]
 
 [node name="intro" instance=ExtResource("1_ck0p0")]
+script = ExtResource("2_ck0p0")
 
 [node name="Label" parent="." index="1"]
 offset_left = 113.0
