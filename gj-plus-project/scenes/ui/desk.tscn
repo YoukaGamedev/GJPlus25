@@ -1,0 +1,34 @@
+[gd_scene load_steps=2 format=3 uid="uid://v8uda1kihl4"]
+
+[ext_resource type="PackedScene" uid="uid://csva5x1symxi" path="res://scenes/ui/intro.tscn" id="1_ck0p0"]
+
+[node name="intro" instance=ExtResource("1_ck0p0")]
+
+[node name="Label" parent="." index="1"]
+offset_left = 113.0
+offset_top = 6.0
+offset_right = 1834.0
+offset_bottom = 662.0
+theme_override_font_sizes/font_size = 40
+text = "Game ini lahir dari ruang kelas SMK. Kami belajar membuat karakter, level, dan mekanik dasar. Kami mencoba mengubah tugas sekolah menjadi sesuatu yang bisa Kamu mainkan. Setiap model, animasi, dan sistem kami buat sendiri. Project ini jadi bukti bahwa siswa SMK bisa membuat game yang berjalan dari awal sampai akhir. Kamu bermain sambil melihat hasil belajar kami."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="." index="2"]
+offset_left = 121.0
+offset_top = 549.0
+offset_right = 1842.0
+offset_bottom = 951.0
+theme_override_font_sizes/font_size = 40
+text = "Supported By:"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Sprite2D" parent="." index="3"]
+offset_left = 898.0
+offset_top = 821.00006
+offset_right = 1262.3794
+offset_bottom = 1185.3796
+expand_mode = 1

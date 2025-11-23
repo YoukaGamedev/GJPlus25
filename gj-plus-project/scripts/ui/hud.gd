@@ -8,7 +8,7 @@ extends Control
 
 var player: CharacterBody3D
 var water: Area3D
-var max_height: float = 50.0  # Tinggi maksimal level
+var max_height: float = 400.0  # Tinggi maksimal level
 
 func _ready():
 	await get_tree().process_frame

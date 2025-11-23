@@ -1,6 +1,8 @@
 extends Node3D
 
 func _ready():
+	Engine.time_scale = 1
+	
 	GuideManager.register_guide(
 		"jump",
 		"How to Jump",

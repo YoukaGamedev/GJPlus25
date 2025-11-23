@@ -1,25 +1,39 @@
-[gd_scene load_steps=4 format=3 uid="uid://sod7p0nllydg"]
+[gd_scene load_steps=6 format=3 uid="uid://sod7p0nllydg"]
 
 [ext_resource type="Script" uid="uid://ctor27yrbdldi" path="res://scripts/objects/food.gd" id="1_aveye"]
+[ext_resource type="Texture2D" uid="uid://bbjejxc7q4ibp" path="res://assets/images/ayam_png-removebg-preview.png" id="1_e5jvp"]
 
-[sub_resource type="PrismMesh" id="PrismMesh_e5jvp"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rc6q"]
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_e5jvp")
+metallic = 0.52
+roughness = 0.71
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5rc6q"]
-points = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+[sub_resource type="PlaneMesh" id="PlaneMesh_aveye"]
+material = SubResource("StandardMaterial3D_5rc6q")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e5jvp"]
+size = Vector3(2, 2, 4)
 
 [node name="Food" type="RigidBody3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mass = 0.001
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("PrismMesh_e5jvp")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_aveye")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("ConvexPolygonShape3D_5rc6q")
+shape = SubResource("BoxShape3D_e5jvp")
 
 [node name="Area3D" type="Area3D" parent="."]
 script = ExtResource("1_aveye")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_5rc6q")
+shape = SubResource("BoxShape3D_e5jvp")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

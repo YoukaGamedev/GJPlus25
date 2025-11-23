@@ -54,7 +54,7 @@ func _on_restart_pressed():
 func _on_settings_pressed():
 	if settings_screen:
 		settings_screen.show_settings()
-		#visible = false    # sembunyikan pause saat settings terbuka
+		visible = false    # sembunyikan pause saat settings terbuka
 	else:
 		push_warning("Settings screen belum di-instantiate!")
 

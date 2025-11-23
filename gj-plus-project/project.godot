@@ -16,6 +16,7 @@ general/accessibility_support=2
 
 config/name="GJPlus Project"
 config/description="anjai"
+run/main_scene="uid://csva5x1symxi"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false

@@ -24,7 +24,7 @@ func _on_restart_pressed():
 	get_tree().paused = false
 	Engine.time_scale = 1
 	visible = false
-	get_tree().reload_current_scene()
+	LoadingManager.change_scene("level_1")
 
 
 func _on_main_menu_pressed() -> void:

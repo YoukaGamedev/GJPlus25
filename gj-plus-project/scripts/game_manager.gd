@@ -36,7 +36,7 @@ func _ready():
 	pause_screen_instance.visible = false
 
 	ui_layer.add_child(settings_screen)
-	player.player_died.connect(game_over)
+	#player.player_died.connect(game_over)
 
 	Engine.time_scale = 1
 	print("Pause Screen sudah dibuat di HUD")

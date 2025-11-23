@@ -1,6 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://cie5d5dxti530"]
+[gd_scene load_steps=7 format=3 uid="uid://cie5d5dxti530"]
 
 [ext_resource type="Script" uid="uid://dv63uu31p88ma" path="res://scripts/ui/win_screen.gd" id="1_1cgod"]
+[ext_resource type="Texture2D" uid="uid://vksbea8oevah" path="res://assets/images/YOU WIN/PLAY (5).png" id="2_rc6je"]
+[ext_resource type="Texture2D" uid="uid://b0rq52ve14p7y" path="res://assets/images/YOU WIN/PLAY (4).png" id="3_viy0t"]
+[ext_resource type="Texture2D" uid="uid://d3kx5rc48sr6k" path="res://assets/images/YOU WIN/PLAY (3).png" id="4_401aj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_86rj4"]
+texture = ExtResource("3_viy0t")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m6w0v"]
+content_margin_right = 20.0
+texture = ExtResource("4_401aj")
 
 [node name="WinScreen" type="Control"]
 layout_mode = 3
@@ -18,23 +28,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.20784314)
+color = Color(0.3515629, 0.3515629, 0.35156286, 0.11764706)
 
-[node name="Label" type="Label" parent="."]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -229.0
+offset_top = -177.0
+offset_right = 230.74841
+offset_bottom = -7.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 40
-text = "You Win"
+texture = ExtResource("2_rc6je")
+expand_mode = 1
 
 [node name="Next level" type="Button" parent="."]
 layout_mode = 1
@@ -45,11 +55,21 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 15.5
 offset_top = 58.5
-offset_right = 100.5
-offset_bottom = 89.5
+offset_right = 266.3871
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Next level"
+theme_override_styles/normal = SubResource("StyleBoxTexture_86rj4")
+disabled = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 976.0
+offset_top = 618.0
+offset_right = 1230.0
+offset_bottom = 673.0
+theme_override_font_sizes/font_size = 40
+text = "Coming Soon"
 
 [node name="Retry" type="Button" parent="."]
 layout_mode = 1
@@ -58,14 +78,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -97.0
-offset_top = 57.5
-offset_right = -47.0
-offset_bottom = 88.5
+offset_left = -259.0
+offset_top = 59.0
+offset_right = -8.113037
+offset_bottom = 150.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "Retry
-"
+theme_override_styles/normal = SubResource("StyleBoxTexture_m6w0v")
 
 [connection signal="pressed" from="Next level" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="Retry" to="." method="_on_retry_pressed"]

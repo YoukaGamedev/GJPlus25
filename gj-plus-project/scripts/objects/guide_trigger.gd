@@ -11,6 +11,7 @@ func _on_body_entered(body):
 	if body.is_in_group("player"):
 		GuideManager.show(guide_id)
 		Engine.time_scale = 0  # pause game ketika guide muncul
+		queue_free()
 
 		# Jika guide auto-hide
 		if auto_hide:

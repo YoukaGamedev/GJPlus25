@@ -3,5 +3,4 @@
 [ext_resource type="Script" uid="uid://ddo2s8nrhtfwg" path="res://scripts/game_manager.gd" id="1_hwd4i"]
 
 [node name="GameManager" type="Node"]
-process_mode = 1
 script = ExtResource("1_hwd4i")

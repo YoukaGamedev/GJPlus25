@@ -1,0 +1,93 @@
+[gd_scene load_steps=6 format=3 uid="uid://ckorh8mslu5u0"]
+
+[ext_resource type="Script" uid="uid://bhk128blgqbj" path="res://scripts/ui/credit.gd" id="1_ibn4e"]
+[ext_resource type="Texture2D" uid="uid://bj8irnaeajpg1" path="res://assets/images/bg UI UX terbaru (1).png" id="1_rjnpu"]
+[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_khkjo"]
+[ext_resource type="Texture2D" uid="uid://d18hnn8pg47m6" path="res://assets/images/MAIN MENU/PLAY (20).png" id="4_4dbfa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4dbfa"]
+content_margin_left = 80.0
+content_margin_top = 20.0
+content_margin_right = 80.0
+content_margin_bottom = 40.0
+texture = ExtResource("4_4dbfa")
+
+[node name="Credit" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ibn4e")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rjnpu")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34509805)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Byurice Team:
+Game Design
+-Muhammad Fakhri Rizky Adhari
+-Rafil Saverio
+-Ghea nafitri
+
+Ilustration & ui/ux Design
+-Ghea Nafitri
+-Azka Aulia
+
+3D Modeler
+-Sahrialdi Utama
+-Muhammad Fakhri Rizky Adhari
+
+3D Animation
+-Rafil Saverio
+-Dewi Andita
+
+Programmer
+-Rizal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -129.0
+offset_top = -87.0
+offset_right = 129.5
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("3_khkjo")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4dbfa")
+text = "Back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcsxvop1aacyo"
+path="res://.godot/imported/BGM MAIN MENU.mp3-635af4c622035519d13574df7ce4c1cf.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/BGM MAIN MENU.mp3"
+dest_files=["res://.godot/imported/BGM MAIN MENU.mp3-635af4c622035519d13574df7ce4c1cf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -7,7 +7,7 @@ bg_color = Color(0.41725737, 0.41725743, 0.41725728, 1)
 shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsq1m"]
-bg_color = Color(0.93770707, 0.0028280425, 0.0015501953, 1)
+bg_color = Color(0.43997452, 0.6393453, 1, 1)
 shadow_size = 2
 
 [resource]

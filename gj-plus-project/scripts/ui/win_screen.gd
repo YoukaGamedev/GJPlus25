@@ -21,7 +21,8 @@ func show_win():
 
 func _on_retry_pressed():
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	LoadingManager.change_scene("level_1")
+	visible = false
 	Engine.time_scale = 1
 
 

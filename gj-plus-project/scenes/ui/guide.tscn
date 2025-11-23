@@ -1,10 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bh4137tqiq0gv"]
+[gd_scene load_steps=6 format=3 uid="uid://bh4137tqiq0gv"]
 
 [ext_resource type="Texture2D" uid="uid://c1i27bfhe2di7" path="res://assets/images/Over Field 2025-11-09 15-58-02.png" id="1_430my"]
 [ext_resource type="Script" uid="uid://duvxclidto6q0" path="res://scripts/ui/guide.gd" id="1_y4t3f"]
+[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_1jiq6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4t3f"]
-bg_color = Color(0.12926733, 0.13392091, 0.1385737, 1)
+bg_color = Color(2.4065375e-08, 0.14185324, 0.2391485, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -12,7 +13,7 @@ border_width_bottom = 4
 border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ew2aq"]
-bg_color = Color(0.083392, 0.08339202, 0.08339197, 1)
+bg_color = Color(6.016344e-07, 0.29051685, 0.42111203, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -106,12 +107,13 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -133.0
-offset_top = -71.0
-offset_right = -125.0
+offset_left = -181.0
+offset_top = -94.0
+offset_right = -74.0
 offset_bottom = -63.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("3_1jiq6")
 text = "Confirm"
 
 [connection signal="pressed" from="Panel/Confirm" to="." method="_on_confirm_pressed"]
