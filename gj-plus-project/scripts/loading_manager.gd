@@ -7,8 +7,19 @@ var is_loading := false
 
 var scene_paths = {
 	"main_menu": "res://scenes/ui/main_menu.tscn",
-	"level_1": "res://scenes/levels/level_1.tscn",
+
+	"level_1":  "res://scenes/levels/level_1.tscn",
+	"level_2":  "res://scenes/levels/level_2.tscn",
+	"level_3":  "res://scenes/levels/level_3.tscn",
+	"level_4":  "res://scenes/levels/level_4.tscn",
+	"level_5":  "res://scenes/levels/level_5.tscn",
+	"level_6":  "res://scenes/levels/level_6.tscn",
+	"level_7":  "res://scenes/levels/level_7.tscn",
+	"level_8":  "res://scenes/levels/level_8.tscn",
+	"level_9":  "res://scenes/levels/level_9.tscn",
+	"level_10": "res://scenes/levels/level_10.tscn",
 }
+
 
 func _ready():
 	await get_tree().process_frame
@@ -23,6 +34,9 @@ func _ready():
 	loading_layer.add_child(loading_screen)
 
 	loading_screen.visible = false
+
+func has_scene(name: String) -> bool:
+	return scene_paths.has(name)
 
 
 func change_scene(target: String):

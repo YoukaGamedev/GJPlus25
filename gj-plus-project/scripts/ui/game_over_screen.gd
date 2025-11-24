@@ -3,13 +3,13 @@ extends Control
 @onready var restart_button: Button = $HBoxContainer/Restart
 @onready var main_menu_button: Button = $HBoxContainer/MainMenu
 @onready var sound: AudioStreamPlayer = $Sound
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-var loseSound := preload("res://assets/audio/negative_beeps-6008.mp3")
+var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
+var hover := preload("res://assets/audio/hover.mp3")
 
 func _ready():
-	# Sembunyikan UI saat awal
 	visible = true
-	Engine.time_scale = 1
 
 	# Sambungkan tombol
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -24,19 +24,30 @@ func play_sfx(stream: AudioStream):
 
 func show_game_over():
 	visible = true    # tampilkan overlay
-	play_sfx(loseSound)
-	Engine.time_scale = 0
+	#animation_player.play("open")
 
 
 func _on_restart_pressed():
-	get_tree().paused = false
-	Engine.time_scale = 1
+	GameManager.set_time_scale(1)
+	play_sfx(click)
+	#animation_player.play("close")
+	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("level_1")
 
 
 func _on_main_menu_pressed() -> void:
-	get_tree().paused = false
-	Engine.time_scale = 1
+	GameManager.set_time_scale(1)
+	play_sfx(click)
+	#animation_player.play("close")
+	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("main_menu")
+
+
+func _on_restart_mouse_entered() -> void:
+	play_sfx(hover)
+
+
+func _on_main_menu_mouse_entered() -> void:
+	play_sfx(hover)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2v1emgujyxei" path="res://scripts/player/player.gd" id="1_wr5hl"]
 [ext_resource type="PackedScene" uid="uid://c3wsy40dhenh5" path="res://scenes/player/body.tscn" id="2_gfjak"]
-[ext_resource type="AudioStream" uid="uid://ej1xdl0821eg" path="res://assets/audio/negative_beeps-6008.mp3" id="3_4kuee"]
+[ext_resource type="FontFile" uid="uid://qnpq3hl2bd3c" path="res://assets/fonts/Bangers-Regular.ttf" id="3_4kuee"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4kuee"]
 radius = 0.8520508
@@ -13,6 +13,12 @@ axis_lock_linear_x = true
 script = ExtResource("1_wr5hl")
 
 [node name="Body" parent="." instance=ExtResource("2_gfjak")]
+
+[node name="calve2" parent="Body/3D Template/Main/Body/rightLeg/thigh2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0.0625, -0.9375, 0.3125)
+
+[node name="leftForearm" parent="Body/3D Template/Main/Body/Chest/leftArm" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.57357633, 0, -0.57357633, 0.819152, -0.0625, -1.0625, 0.0625)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.46112, 0.04809451)
@@ -28,7 +34,17 @@ size = 37.842
 [node name="RayCast3D" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 target_position = Vector3(0, 0, 2)
+collide_with_areas = true
+collide_with_bodies = false
 
-[node name="Sounnd" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("3_4kuee")
+[node name="LedgeIndicator" type="Label3D" parent="RayCast3D"]
+transform = Transform3D(0.0022339758, 0, -0.9999975, 0, 1, 0, 0.9999975, 0, 0.0022339758, 0, 2.7347116, 0)
+text = "Hang"
+font = ExtResource("3_4kuee")
+font_size = 200
+
+[node name="Sounnd" type="AudioStreamPlayer3D" parent="."]
+volume_db = 20.0
 bus = &"SFX"
+
+[editable path="Body"]

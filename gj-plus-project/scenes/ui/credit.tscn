@@ -1,9 +1,48 @@
-[gd_scene load_steps=6 format=3 uid="uid://ckorh8mslu5u0"]
+[gd_scene load_steps=18 format=3 uid="uid://ckorh8mslu5u0"]
 
 [ext_resource type="Script" uid="uid://bhk128blgqbj" path="res://scripts/ui/credit.gd" id="1_ibn4e"]
 [ext_resource type="Texture2D" uid="uid://bj8irnaeajpg1" path="res://assets/images/bg UI UX terbaru (1).png" id="1_rjnpu"]
-[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_khkjo"]
+[ext_resource type="Theme" uid="uid://cm5vx3vp5vr0b" path="res://resources/Themes/label2.tres" id="3_p0jyi"]
 [ext_resource type="Texture2D" uid="uid://d18hnn8pg47m6" path="res://assets/images/MAIN MENU/PLAY (20).png" id="4_4dbfa"]
+[ext_resource type="FontFile" uid="uid://qnpq3hl2bd3c" path="res://assets/fonts/Bangers-Regular.ttf" id="4_kwb5s"]
+[ext_resource type="Texture2D" uid="uid://c828ui4841ncj" path="res://assets/images/logo tim.jpg" id="5_7ybtb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kwb5s"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ybtb"]
+
+[sub_resource type="Theme" id="Theme_7ybtb"]
+Label/colors/font_color = Color(0, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0)
+Label/constants/line_spacing = 3
+Label/constants/outline_size = 3
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+Label/constants/shadow_outline_size = 0
+Label/font_sizes/font_size = 37
+Label/fonts/font = ExtResource("4_kwb5s")
+Label/styles/focus = SubResource("StyleBoxFlat_kwb5s")
+Label/styles/normal = SubResource("StyleBoxEmpty_7ybtb")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4dbfa"]
 content_margin_left = 80.0
@@ -11,6 +50,102 @@ content_margin_top = 20.0
 content_margin_right = 80.0
 content_margin_bottom = 40.0
 texture = ExtResource("4_4dbfa")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0jyi"]
+content_margin_left = 80.0
+content_margin_top = 20.0
+content_margin_right = 80.0
+content_margin_bottom = 40.0
+texture = ExtResource("4_4dbfa")
+modulate_color = Color(0.27265528, 0.2726553, 0.2726553, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwb5s"]
+content_margin_left = 80.0
+content_margin_top = 40.0
+content_margin_right = 80.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_4dbfa")
+modulate_color = Color(0.8118375, 0.8118375, 0.8118375, 1)
+
+[sub_resource type="Animation" id="Animation_mtqlt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(560, 290)]
+}
+
+[sub_resource type="Animation" id="Animation_dt1pq"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.96666664),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1jiq6"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dln7y"]
+resource_name = "openv2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(-800, 290), Vector2(560, 290)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt1pq"]
+_data = {
+&"RESET": SubResource("Animation_mtqlt"),
+&"close": SubResource("Animation_dt1pq"),
+&"open": SubResource("Animation_1jiq6"),
+&"openv2": SubResource("Animation_dln7y")
+}
 
 [node name="Credit" type="Control" groups=["credit"]]
 layout_mode = 3
@@ -38,40 +173,96 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.34509805)
+color = Color(0, 0, 0, 0.8392157)
 
-[node name="Label" type="Label" parent="."]
+[node name="Text" type="Label" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -54.0
-offset_bottom = -54.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 30
-text = "Byurice Team:
-Game Design
--Muhammad Fakhri Rizky Adhari
--Rafil Saverio
--Ghea nafitri
+theme = ExtResource("3_p0jyi")
+theme_override_font_sizes/font_size = 24
+text = "
 
-Ilustration & ui/ux Design
--Ghea Nafitri
--Azka Aulia
 
-3D Modeler
--Sahrialdi Utama
--Muhammad Fakhri Rizky Adhari
 
-3D Animation
--Rafil Saverio
--Dewi Andita
 
-Programmer
--Rizal"
+
+
+
+
+
+Muhammad Fakhri Rizky Adhari
+Rafil Saverio
+Ghea nafitri
+
+
+Ghea Nafitri
+Azka Aulia
+
+
+Sahrialdi Utama
+Muhammad Fakhri Rizky Adhari
+
+
+
+Rafil Saverio
+Dewi Andita
+
+
+Rizal Abdurahman"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_7ybtb")
+theme_override_font_sizes/font_size = 30
+text = "
+
+
+
+
+
+
+
+game design
+
+
+
+Ilustration And Ui/ux design
+
+
+
+3d modeler
+
+
+
+3d animation
+
+
+
+programmer"
+horizontal_alignment = 1
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 62.0
+offset_right = 84.0
+offset_bottom = 230.0
+grow_horizontal = 2
+texture = ExtResource("5_7ybtb")
+expand_mode = 1
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 1
@@ -83,10 +274,19 @@ anchor_bottom = 1.0
 offset_left = -129.0
 offset_top = -87.0
 offset_right = 129.5
-offset_bottom = -4.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
-theme = ExtResource("3_khkjo")
 theme_override_styles/normal = SubResource("StyleBoxTexture_4dbfa")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_p0jyi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_kwb5s")
 
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dt1pq")
+}
+
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

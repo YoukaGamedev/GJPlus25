@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=4 uid="uid://bjnbtrmeghclw"]
+[gd_scene load_steps=35 format=4 uid="uid://bjnbtrmeghclw"]
 
 [ext_resource type="Script" uid="uid://1aiun7r4dvlh" path="res://scripts/ui/settings_screen.gd" id="1_5op3j"]
 [ext_resource type="Theme" uid="uid://vbcoy0s5evp7" path="res://resources/Themes/label.tres" id="2_0qbrj"]
@@ -1714,133 +1714,66 @@ CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_qerx8")
 CheckBox/styles/normal = SubResource("StyleBoxEmpty_qerx8")
 CheckBox/styles/pressed = SubResource("StyleBoxEmpty_qerx8")
 
-[sub_resource type="DPITexture" id="DPITexture_rix0b"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"12\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".85\" stroke-width=\"2\" d=\"m2 4 4 4 4-4\"/></svg>
-"
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qs1h"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3pst"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phi4b"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_re41i"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yktp"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jdsx3"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hg3x"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wvya"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="Theme" id="Theme_5crou"]
-OptionButton/colors/font_color = Color(0.875, 0.875, 0.875, 1)
-OptionButton/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
-OptionButton/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
-OptionButton/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
-OptionButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-OptionButton/colors/font_outline_color = Color(0, 0, 0, 1)
-OptionButton/colors/font_pressed_color = Color(1, 1, 1, 1)
-OptionButton/constants/arrow_margin = 4
-OptionButton/constants/h_separation = 7
-OptionButton/constants/modulate_arrow = 0
-OptionButton/constants/outline_size = 0
-OptionButton/font_sizes/font_size = 16
-OptionButton/fonts/font = SubResource("FontFile_vxye6")
-OptionButton/icons/arrow = SubResource("DPITexture_rix0b")
-OptionButton/styles/disabled = SubResource("StyleBoxFlat_1qs1h")
-OptionButton/styles/disabled_mirrored = SubResource("StyleBoxFlat_y3pst")
-OptionButton/styles/focus = SubResource("StyleBoxFlat_48dd8")
-OptionButton/styles/hover = SubResource("StyleBoxFlat_phi4b")
-OptionButton/styles/hover_mirrored = SubResource("StyleBoxFlat_re41i")
-OptionButton/styles/normal = SubResource("StyleBoxFlat_6yktp")
-OptionButton/styles/normal_mirrored = SubResource("StyleBoxFlat_jdsx3")
-OptionButton/styles/pressed = SubResource("StyleBoxFlat_8hg3x")
-OptionButton/styles/pressed_mirrored = SubResource("StyleBoxFlat_4wvya")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnpqd"]
 bg_color = Color(5.583167e-06, 0.64534324, 0.91456866, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8680x"]
+bg_color = Color(0, 0.64705884, 0.9137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jowa0"]
+bg_color = Color(0, 0.64705884, 0.9137255, 1)
+
+[sub_resource type="Animation" id="Animation_mtqlt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dt1pq"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.96666664),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1jiq6"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt1pq"]
+_data = {
+&"RESET": SubResource("Animation_mtqlt"),
+&"close": SubResource("Animation_dt1pq"),
+&"open": SubResource("Animation_1jiq6")
+}
 
 [node name="SettingsScreen" type="Control" groups=["settings"]]
 layout_mode = 3
@@ -1878,12 +1811,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -628.0
-offset_top = -106.5
+offset_top = -478.0
 offset_right = 631.0
-offset_bottom = 106.5
+offset_bottom = 454.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 70
+theme_override_constants/separation = 100
+alignment = 1
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer"]
 layout_mode = 2
@@ -1968,10 +1902,11 @@ text = "Graphics"
 
 [node name="GraphicsOption" type="OptionButton" parent="Panel/VBoxContainer/Graphics"]
 layout_mode = 2
-theme = SubResource("Theme_5crou")
 theme_override_fonts/font = ExtResource("4_klwlf")
 theme_override_icons/icon = ExtResource("5_8680x")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bnpqd")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8680x")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jowa0")
 theme_override_icons/arrow = ExtResource("6_jowa0")
 item_count = 1
 popup/item_0/text = "High"
@@ -1981,3 +1916,12 @@ popup/item_0/id = 0
 layout_mode = 2
 theme = ExtResource("4_dyuo2")
 text = "BACK"
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dt1pq")
+}
+
+[connection signal="mouse_entered" from="Panel/VBoxContainer/BackButton" to="." method="_on_back_button_mouse_entered"]

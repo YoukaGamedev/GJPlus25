@@ -2,51 +2,55 @@ extends CharacterBody3D
 
 signal player_died
 
-# --- Movement Constants ---
-var base_speed := 7.0
-var base_jump_velocity := 20.0
-
-# Nilai power-up saat stamina penuh
-@export var powered_speed := 12.0
-@export var powered_jump_velocity := 30.0
-
-const GRAVITY = 30.0
-const STAMINA_DRAIN_RATE = 2.0
-# STAMINA_RECOVERY_RATE dihapus karena stamina tidak regen otomatis
-
-# Ledge Grab / Climb
-var is_ledge_grabbing := false
-var ledge_climb_height := 4.5
-var ledge_up_speed := 4.0
-
 # --- Health & Stamina ---
 @export var max_health: float = 100
 @export var max_stamina: float = 100
 
-var health: float
-var stamina: float
-
-# Kecepatan & jump saat ini
-var current_speed: float
-var current_jump_velocity: float
+# Power-up stamina
+@export var powered_speed := 12.0
+@export var powered_jump_velocity := 30.0
 
 # --- References ---
 @onready var body: Node3D = $Body
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
-@onready var sounnd: AudioStreamPlayer = $Sounnd
+@onready var sounnd: AudioStreamPlayer3D = $Sounnd
+@onready var ledge_indicator: Label3D = $RayCast3D/LedgeIndicator
 
-# --- Flip Smooth ---
+# --- Constants ---
+const GRAVITY = 30.0
+const STAMINA_DRAIN_RATE = 2.0
+
+# --- Ledge Grab / Climb ---
+var is_ledge_grabbing := false
+var can_ledge_grab: bool = false
+var ledge_climb_height := 4.5
+var ledge_up_speed := 4.0
+
+# --- Flip / Facing ---
 var target_scale_z := 1.0
 var flip_speed := 10.0
 
-var jumpSound := preload("res://assets/audio/JUMP.mp3")
+# --- Movement ---
+var base_speed := 7.0
+var base_jump_velocity := 20.0
+var current_speed: float
+var current_jump_velocity: float
 
+# --- Player Stats ---
+var health: float
+var stamina: float
+
+# --- SFX ---
+var jumpSound := preload("res://assets/audio/JUMP.mp3")
+var powerUpSound := preload("res://assets/audio/eat-323883.mp3")
+var runSound := preload("res://assets/audio/st2-footstep-sfx-323055.mp3")
 
 func _ready():
 	health = max_health
-	stamina = 10  # mulai dari 0
+	stamina = 0
 	current_speed = base_speed
 	current_jump_velocity = base_jump_velocity
+	ledge_indicator.visible = false
 
 func play_sfx(stream: AudioStream):
 	sounnd.stream = stream
@@ -63,32 +67,50 @@ func _physics_process(delta):
 	move_character(delta)
 	update_animation()
 	smooth_flip(delta)
-	check_fall_damage()
 	check_ledge_grab()
 
-# ===========================================
-# POWER-UP BERDASARKAN STAMINA
-# ===========================================
+# ==================================================
+# POWER-UP (Speed & Jump saat stamina penuh)
+# ==================================================
 func update_power_up():
 	if stamina >= max_stamina:
-		# stamina penuh → aktifkan power-up
 		current_speed = powered_speed
 		current_jump_velocity = powered_jump_velocity
 	else:
-		# stamina kurang → kembali ke normal
 		current_speed = base_speed
 		current_jump_velocity = base_jump_velocity
 
-# ===========================================
+# ==================================================
+# AREA LEDGE DETECTION (Baru)
+# ==================================================
+func _on_area_entered(area: Area3D) -> void:
+	if area.is_in_group("ledge"):
+		can_ledge_grab = true
+
+func _on_area_exited(area: Area3D) -> void:
+	if area.is_in_group("ledge"):
+		can_ledge_grab = false
+
+# ==================================================
 # LEDGE GRAB SYSTEM
-# ===========================================
+# ==================================================
 func check_ledge_grab():
 	if is_on_floor():
+		ledge_indicator.visible = false
 		return
+
 	if velocity.y < 0 and ray_cast_3d.is_colliding():
-		var hit_normal = ray_cast_3d.get_collision_normal()
-		if abs(hit_normal.z) > 0.7:
+		var collider = ray_cast_3d.get_collider()
+
+		if collider and collider.is_in_group("ledge"):
+			ledge_indicator.visible = true
 			start_ledge_grab()
+			return   # ← mencegah indicator dimatikan
+
+# kalau tidak colliding / bukan ledge → hide
+	ledge_indicator.visible = false
+
+
 
 func start_ledge_grab():
 	is_ledge_grabbing = true
@@ -119,15 +141,19 @@ func ledge_jump(dir):
 func handle_ledge_grab(delta):
 	velocity = Vector3.ZERO
 	var input_dir = Input.get_axis("Kiri", "Kanan")
+
 	if input_dir != 0 and Input.is_action_just_pressed("Lompat"):
 		ledge_jump(input_dir)
+		play_sfx(jumpSound)
 		return
+
 	if Input.is_action_just_pressed("Lompat"):
 		start_ledge_climb()
+		play_sfx(jumpSound)
 
-# ===========================================
+# ==================================================
 # MOVEMENT & INPUT
-# ===========================================
+# ==================================================
 func handle_gravity(delta):
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
@@ -137,43 +163,34 @@ func handle_input(delta):
 
 	# Lompat
 	if Input.is_action_just_pressed("Lompat") and is_on_floor():
-		# hanya boleh lompat jika stamina > 0 (atau bisa sesuaikan)
-		if stamina > 0:
-			velocity.y = current_jump_velocity
-			play_sfx(jumpSound)
-			# bisa potong stamina saat lompat, misalnya:
-			#stamina = max(stamina - 10, 0)
-		else:
-			# tidak lompat jika stamina = 0, atau bisa tetap lompat tapi normal
-			return
+		velocity.y = current_jump_velocity
+		play_sfx(jumpSound)
 
-	# Jalan
-	if input_dir != 0 and stamina > 0:
+	# Gerak kiri-kanan
+	if input_dir != 0:
 		velocity.z = input_dir * current_speed
 		target_scale_z = 1 if input_dir > 0 else -1
-		# saat berjalan, stamina berkurang
-		#stamina = max(stamina - STAMINA_DRAIN_RATE * delta, 0)
 	else:
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
-# ===========================================
-# STAMINA POWER-UP / ISI
-# ===========================================
+# ==================================================
+# STAMINA RECOVERY (Dari makanan)
+# ==================================================
 func recover_stamina(amount):
-	# dipanggil misal dari makanan
 	stamina = clamp(stamina + amount, 0, max_stamina)
+	play_sfx(powerUpSound)
 
-# ===========================================
-# MOVEMENT
-# ===========================================
+# ==================================================
+# MOVEMENT AKHIR
+# ==================================================
 func move_character(delta):
 	move_and_slide()
 	velocity.x = 0
 	velocity.z = clamp(velocity.z, -current_speed, current_speed)
 
-# ===========================================
-# ANIMATION
-# ===========================================
+# ==================================================
+# ANIMASI
+# ==================================================
 func update_animation():
 	if not is_on_floor():
 		body.jump()
@@ -182,23 +199,24 @@ func update_animation():
 	else:
 		body.idle()
 
+# ==================================================
+# SMOOTH FLIP
+# ==================================================
 func smooth_flip(delta):
 	body.scale.z = lerp(body.scale.z, target_scale_z, delta * flip_speed)
+
 	if target_scale_z == 1:
 		ray_cast_3d.target_position = Vector3(0, 0, 1)
 	else:
 		ray_cast_3d.target_position = Vector3(0, 0, -1)
 
-# ===========================================
+# ==================================================
 # DAMAGE SYSTEM
-# ===========================================
-func check_fall_damage():
-	if is_on_floor() and velocity.y < -10:
-		take_damage(abs(velocity.y) * 2)
-
+# ==================================================
 func take_damage(amount):
 	health -= amount
 	health = max(health, 0)
+
 	if health <= 0:
 		die()
 

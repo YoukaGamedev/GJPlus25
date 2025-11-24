@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://cyhjngehjuue4"]
+[gd_scene load_steps=12 format=3 uid="uid://cyhjngehjuue4"]
 
 [ext_resource type="PackedScene" uid="uid://bjsf2bjj2sft7" path="res://assets/models/LAMPU JALAN.fbx" id="1_a58ud"]
+[ext_resource type="Script" uid="uid://dwyik4rlxe1us" path="res://scripts/objects/ledge_hanger.gd" id="2_h7ker"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a58ud"]
 points = PackedVector3Array(-0.00060952373, -0.0006094044, -0.00040952378, 0.00060952373, 0.0006094044, 0.00040952378, 0.00060952373, -0.0006094044, 0.00040952378, 0.00060952373, 0.0006094044, -0.00040952378, -0.00060952373, 0.0006094044, 0.00040952378, 0.00060952373, -0.0006094044, -0.00040952378, -0.00060952373, -0.0006094044, 0.00040952378, -0.00060952373, 0.0006094044, -0.00040952378)
@@ -70,5 +71,13 @@ shape = SubResource("BoxShape3D_a58ud")
 [node name="CollisionShape3D9" type="CollisionShape3D" parent="."]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, -0.0020421348, 0.02524054, 1.4903073e-10)
 shape = SubResource("ConvexPolygonShape3D_b72vo")
+
+[node name="LedgeHanger" type="Area3D" parent="." groups=["ledge"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9198507, 0)
+script = ExtResource("2_h7ker")
+
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="LedgeHanger" groups=["Ledger"]]
+transform = Transform3D(1.1, 0, 0, 0, -4.8082526e-08, 1.1, 0, -1.1, -4.8082526e-08, 0.006138563, 0.31189764, -4.152546e-09)
+shape = SubResource("BoxShape3D_a58ud")
 
 [editable path="LAMPU JALAN"]

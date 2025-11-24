@@ -1,27 +1,30 @@
-[gd_resource type="Theme" load_steps=8 format=3 uid="uid://dq6dwur5uah7h"]
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://dq6dwur5uah7h"]
 
 [ext_resource type="FontFile" uid="uid://qnpq3hl2bd3c" path="res://assets/fonts/Bangers-Regular.ttf" id="1_aeuln"]
-[ext_resource type="Texture2D" uid="uid://djqbbafsenxgs" path="res://assets/images/MAIN MENU/PLAY (12).png" id="2_08tnf"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aeuln"]
-bg_color = Color(0.41388366, 0.57501405, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_08tnf"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aeuln"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pdm3c"]
-content_margin_left = 80.0
-content_margin_top = 40.0
-content_margin_right = 80.0
-content_margin_bottom = 40.0
-texture = ExtResource("2_08tnf")
-modulate_color = Color(0.794828, 0.79482806, 0.7948278, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdm3c"]
+bg_color = Color(0.57153624, 0.82336193, 0.99999994, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.49803922, 0.9411765, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+shadow_size = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08tnf"]
-bg_color = Color(0.6613883, 0.8576738, 1, 1)
+bg_color = Color(0.6627451, 0.85882354, 1, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -37,13 +40,22 @@ expand_margin_right = 6.0
 expand_margin_bottom = 4.0
 shadow_size = 1
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_08tnf"]
-content_margin_left = 80.0
-content_margin_top = 40.0
-content_margin_right = 80.0
-content_margin_bottom = 40.0
-texture = ExtResource("2_08tnf")
-modulate_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0yu4"]
+bg_color = Color(0, 0.21143699, 0.42493233, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.49803922, 0.9411765, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+shadow_size = 1
 
 [resource]
 Button/colors/font_color = Color(1, 1, 1, 1)
@@ -65,8 +77,8 @@ Button/constants/icon_max_width = 0
 Button/constants/outline_size = 2
 Button/font_sizes/font_size = 24
 Button/fonts/font = ExtResource("1_aeuln")
-Button/styles/disabled = SubResource("StyleBoxFlat_aeuln")
+Button/styles/disabled = SubResource("StyleBoxEmpty_08tnf")
 Button/styles/focus = SubResource("StyleBoxEmpty_aeuln")
-Button/styles/hover = SubResource("StyleBoxTexture_pdm3c")
+Button/styles/hover = SubResource("StyleBoxFlat_pdm3c")
 Button/styles/normal = SubResource("StyleBoxFlat_08tnf")
-Button/styles/pressed = SubResource("StyleBoxTexture_08tnf")
+Button/styles/pressed = SubResource("StyleBoxFlat_i0yu4")

@@ -2,6 +2,11 @@ extends Control
 
 @onready var retry_button: Button = $Retry
 @onready var next_button: Button = $"Next level"
+@onready var sound: AudioStreamPlayer = $Sound
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
+var hover := preload("res://assets/audio/hover.mp3")
 
 func _ready():
 	visible = true
@@ -13,36 +18,57 @@ func _ready():
 	# Listen sinyal dari GameManager
 	GameManager.level_completed.connect(show_win)
 
+func play_sfx(stream: AudioStream):
+	sound.stream = stream
+	sound.play()
 
 func show_win():
 	visible = true
-	get_tree().paused = true  # Pause game saat win
 
 
 func _on_retry_pressed():
-	get_tree().paused = false
-	LoadingManager.change_scene("level_1")
+	GameManager.set_time_scale(1)
+	play_sfx(click)
+	#animation_player.play("close")
+	#await animation_player.animation_finished
 	visible = false
-	Engine.time_scale = 1
+	LoadingManager.change_scene("level_1")
 
 
 func _on_next_pressed():
-	get_tree().paused = false
-
-	# Load level berikutnya
-	# (ganti dengan sistem level kamu)
 	var current_scene: String = get_tree().current_scene.scene_file_path
-	var folder = current_scene.get_base_dir()
 
-	# Contoh sistem level: Level1.tscn → Level2.tscn → Level3.tscn
-	# Ambil angka dari nama level
-	var name = current_scene.get_file().get_basename() # contoh: "Level1"
-	var level_num = int(name.strip_letters())          # "1"
+	# Ambil nama level (contoh: level_3)
+	var name = current_scene.get_file().get_basename()
+	var level_num = int(name.split("_")[-1])
 	var next_level = level_num + 1
 
-	var next_path = folder + "/Level" + str(next_level) + ".tscn"
+	# Cuma kirim nama level saja, tanpa folder
+	var next_scene_name = "level_" + str(next_level)
 
-	if ResourceLoader.exists(next_path):
-		get_tree().change_scene_to_file(next_path)
+	print("Next scene name:", next_scene_name)
+
+	# Cek apakah level tersebut ada di LoadingManager
+	if LoadingManager.has_scene(next_scene_name):
+		GameManager.set_time_scale(1)
+		play_sfx(click)
+		#animation_player.play("close")
+		#await animation_player.animation_finished
+		visible = false
+		LoadingManager.change_scene(next_scene_name)
 	else:
-		print("Level berikutnya tidak ditemukan:", next_path)
+		# Jika level habis, kembali ke menu
+		GameManager.set_time_scale(1)
+		play_sfx(click)
+		#animation_player.play("close")
+		#await animation_player.animation_finished
+		visible = false
+		LoadingManager.change_scene("main_menu")
+
+
+func _on_next_level_mouse_entered() -> void:
+	play_sfx(hover)
+
+
+func _on_retry_mouse_entered() -> void:
+	play_sfx(hover)

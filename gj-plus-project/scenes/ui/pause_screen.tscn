@@ -1,8 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://c1u5ou7q1u4ic"]
+[gd_scene load_steps=24 format=3 uid="uid://c1u5ou7q1u4ic"]
 
 [ext_resource type="Script" uid="uid://d23upfkdbc3uc" path="res://scripts/ui/pause_screen.gd" id="1_milqs"]
 [ext_resource type="Texture2D" uid="uid://druaffkk6lwyr" path="res://assets/images/PAUSE/PLAY (10).png" id="2_xceqw"]
-[ext_resource type="Theme" uid="uid://dq6dwur5uah7h" path="res://resources/Themes/button.tres" id="3_xceqw"]
 [ext_resource type="Texture2D" uid="uid://bqchbqq6re13y" path="res://assets/images/PAUSE/PLAY (6).png" id="4_lyq4t"]
 [ext_resource type="Texture2D" uid="uid://cq8gciy56ovay" path="res://assets/images/PAUSE/PLAY (7).png" id="5_g5rtw"]
 [ext_resource type="Texture2D" uid="uid://digkkbhrgmenb" path="res://assets/images/PAUSE/PLAY (8).png" id="6_gyuvn"]
@@ -15,12 +14,46 @@ content_margin_right = 40.0
 content_margin_bottom = 20.0
 texture = ExtResource("4_lyq4t")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lyq4t"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_lyq4t")
+modulate_color = Color(0.22911215, 0.22911215, 0.22911215, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g5rtw"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_lyq4t")
+modulate_color = Color(0.80049086, 0.80049074, 0.80049074, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oc7jr"]
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0xp02"]
 content_margin_left = 40.0
 content_margin_top = 20.0
 content_margin_right = 40.0
 content_margin_bottom = 20.0
 texture = ExtResource("5_g5rtw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gyuvn"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("5_g5rtw")
+modulate_color = Color(0.21950102, 0.21950102, 0.21950102, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n1irx"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("5_g5rtw")
+modulate_color = Color(0.7666196, 0.76661956, 0.76661956, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4uuo1"]
 content_margin_left = 40.0
@@ -29,12 +62,96 @@ content_margin_right = 40.0
 content_margin_bottom = 20.0
 texture = ExtResource("6_gyuvn")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1qniv"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("6_gyuvn")
+modulate_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c3nig"]
+content_margin_left = 40.0
+content_margin_top = 20.0
+content_margin_right = 40.0
+content_margin_bottom = 20.0
+texture = ExtResource("6_gyuvn")
+modulate_color = Color(0.7553861, 0.75538605, 0.75538605, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5jve1"]
 content_margin_left = 70.0
 content_margin_top = 20.0
 content_margin_right = 70.0
 content_margin_bottom = 20.0
 texture = ExtResource("7_n1irx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oc7jr"]
+content_margin_left = 70.0
+content_margin_top = 20.0
+content_margin_right = 70.0
+content_margin_bottom = 20.0
+texture = ExtResource("7_n1irx")
+modulate_color = Color(0.22430414, 0.22430411, 0.22430405, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gqa84"]
+content_margin_left = 70.0
+content_margin_top = 20.0
+content_margin_right = 70.0
+content_margin_bottom = 20.0
+texture = ExtResource("7_n1irx")
+modulate_color = Color(0.74978, 0.74978, 0.74977994, 1)
+
+[sub_resource type="Animation" id="Animation_mtqlt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dt1pq"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.96666664),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1jiq6"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt1pq"]
+_data = {
+&"RESET": SubResource("Animation_mtqlt"),
+&"close": SubResource("Animation_dt1pq"),
+&"open": SubResource("Animation_1jiq6")
+}
 
 [node name="PauseScreen" type="Control"]
 layout_mode = 3
@@ -52,7 +169,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.20784314)
+color = Color(0, 0, 0, 0.5176471)
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -81,25 +198,41 @@ scale = Vector2(2, 2)
 
 [node name="Resume" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("3_xceqw")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ev5g8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lyq4t")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g5rtw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oc7jr")
 
 [node name="Restart" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("3_xceqw")
 theme_override_styles/normal = SubResource("StyleBoxTexture_0xp02")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gyuvn")
+theme_override_styles/hover = SubResource("StyleBoxTexture_n1irx")
 
 [node name="Settings" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("3_xceqw")
 theme_override_styles/normal = SubResource("StyleBoxTexture_4uuo1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_1qniv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c3nig")
 
 [node name="MainMenu" type="Button" parent="VBoxContainer"]
 layout_mode = 2
-theme = ExtResource("3_xceqw")
 theme_override_styles/normal = SubResource("StyleBoxTexture_5jve1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_oc7jr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gqa84")
 
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dt1pq")
+}
+
+[connection signal="mouse_entered" from="VBoxContainer/Resume" to="." method="_on_resume_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Restart" to="." method="_on_restart_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/Settings" to="." method="_on_settings_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_mouse_entered"]
 [connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_mainmenu_pressed"]

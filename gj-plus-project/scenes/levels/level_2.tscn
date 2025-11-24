@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dditu807rgjmp"]
+
+[ext_resource type="PackedScene" uid="uid://13by5qlv01mf" path="res://scenes/levels/level_1.tscn" id="1_j2425"]
+
+[node name="Level 2" instance=ExtResource("1_j2425")]
+
+[node name="Player" parent="." index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5405197, -302.3267)

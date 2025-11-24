@@ -11,7 +11,6 @@ var water: Area3D
 var max_height: float = 400.0  # Tinggi maksimal level
 
 func _ready():
-	await get_tree().process_frame
 	player = get_tree().get_first_node_in_group("player")
 	water = get_tree().get_first_node_in_group("tsunamiWater")
 	

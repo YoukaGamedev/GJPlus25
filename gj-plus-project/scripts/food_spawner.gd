@@ -2,7 +2,7 @@ extends Node3D
 
 @export var spawn_interval: float = 1.0   # detik antar spawn
 @export var x_spawn_offset: float = 0.0  # spawn di depan player
-@export var y_spawn: float = 200.0          # tinggi spawn
+@export var y_spawn: float = 100.0          # tinggi spawn
 @export var z_min: float = -400.0           # batas Z min
 @export var z_max: float = 400.0            # batas Z max
 

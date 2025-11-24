@@ -5,6 +5,5 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.name == "Player":
-		$AudioStreamPlayer.play()
 		# Player mencapai zona selesai
 		GameManager.level_complete()

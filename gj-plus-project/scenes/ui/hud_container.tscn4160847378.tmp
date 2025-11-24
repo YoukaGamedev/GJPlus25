@@ -1,0 +1,109 @@
+[gd_scene load_steps=9 format=3 uid="uid://ci0k0obdnl8wv"]
+
+[ext_resource type="Script" uid="uid://d2jmulql85ep7" path="res://scripts/ui/hud.gd" id="1_8ltim"]
+[ext_resource type="Theme" uid="uid://csy3p52gli63r" path="res://resources/Themes/healthbar.tres" id="2_3uh6q"]
+[ext_resource type="Theme" uid="uid://vbcoy0s5evp7" path="res://resources/Themes/label.tres" id="2_lsc27"]
+[ext_resource type="FontFile" uid="uid://qnpq3hl2bd3c" path="res://assets/fonts/Bangers-Regular.ttf" id="3_2dr7v"]
+[ext_resource type="Theme" uid="uid://cidr5ougbjcqn" path="res://resources/Themes/staminabar.tres" id="3_hug5t"]
+[ext_resource type="Texture2D" uid="uid://cgn6hxla3vrt5" path="res://assets/images/BAR MAKANAN/PLAY (11).png" id="6_ueyk8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hug5t"]
+bg_color = Color(0.38170326, 0.38170326, 0.3817031, 1)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5yhs"]
+bg_color = Color(1.92523e-06, 0.6319273, 0.971126, 1)
+
+[node name="HUDContainer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ltim")
+
+[node name="HeightLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -346.0
+offset_top = 51.0
+offset_right = -109.0
+offset_bottom = 98.0
+grow_horizontal = 0
+theme = ExtResource("2_lsc27")
+text = "Your Height: 0 m"
+
+[node name="Level" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.0
+offset_top = 43.0
+offset_right = 58.0
+offset_bottom = 87.0
+grow_horizontal = 2
+theme = ExtResource("2_lsc27")
+text = "Level : 1"
+
+[node name="WaterProgress" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -918.0
+offset_top = -993.0
+offset_right = -581.0
+offset_bottom = -963.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("3_2dr7v")
+theme_override_styles/background = SubResource("StyleBoxFlat_hug5t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_i5yhs")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+visible = false
+layout_mode = 1
+offset_left = 424.0
+offset_top = 242.0
+offset_right = 753.0
+offset_bottom = 269.0
+theme = ExtResource("2_3uh6q")
+value = 40.0
+
+[node name="StaminaBar" type="ProgressBar" parent="."]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 39.0
+offset_right = 377.0
+offset_bottom = 66.0
+theme = ExtResource("3_hug5t")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -14.0
+offset_top = 4.0
+offset_right = 109.0
+offset_bottom = 127.0
+texture = ExtResource("6_ueyk8")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -21.0
+offset_right = 106.0
+offset_bottom = 21.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "3:00"

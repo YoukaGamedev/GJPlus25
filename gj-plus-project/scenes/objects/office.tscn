@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=4 uid="uid://jet3kd8ndmjw"]
+[gd_scene load_steps=11 format=4 uid="uid://jet3kd8ndmjw"]
 
 [ext_resource type="PackedScene" uid="uid://di3hy7j5rnhaw" path="res://scenes/objects/building.tscn" id="1_g3mwp"]
 
@@ -139,6 +139,12 @@ shadow_mesh = SubResource("ArrayMesh_g3mwp")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_252jx"]
 points = PackedVector3Array(0.06275682, -0.27649078, 0.09393808, 0.06892898, -0.20257446, 0.087767735, 0.06275682, -0.27649078, -0.097080946, -0.07276707, -0.28884235, 0.09393808, -0.07276707, -0.28884235, -0.097080946, -0.0585, 0.081041746, 0.08481107, 0.0457, 0.07078129, -0.08843417, 0.0457, 0.07078129, 0.07967958, -0.056772172, 0.07576727, -0.0911, -0.011156474, 0.10548095, -0.0662666, 0.06275682, -0.28884235, 0.09393808, 0.06892898, -0.20257446, -0.0909106, -0.035789616, 0.10548095, 0.050801735, 0.060670506, -0.2824823, -0.094, -0.011156474, 0.10548095, 0.050801735, -0.07276707, -0.27649078, -0.097080946, -0.07276707, -0.27649078, 0.09393808)
 
+[sub_resource type="BoxMesh" id="BoxMesh_252jx"]
+size = Vector3(13, 2, 22)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kp5la"]
+points = PackedVector3Array(6.499999, 1, 10.999998, 6.499999, -1, 10.999998, 6.499999, 1, -11, -6.5, 1, 10.999998, -6.5, -1, 10.999998, 6.499999, -1, -11, -6.5, 1, -11, -6.5, -1, -11)
+
 [node name="Building" instance=ExtResource("1_g3mwp")]
 
 [node name="Cube_012" parent="." index="0"]
@@ -156,3 +162,15 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3"]
 transform = Transform3D(120, 0, 0, 0, 120, -5.245367e-06, 0, 5.245367e-06, 120, -0.056608677, 34.59031, -0.45757914)
 shape = SubResource("ConvexPolygonShape3D_252jx")
+
+[node name="MeshInstance3D" parent="LedgeHanger" index="0"]
+transform = Transform3D(0.99985397, -0.017085943, 0, 0.017085943, 0.99985397, 0, 0, 0, 1, -0.95873976, 18.744143, -0.7459264)
+mesh = SubResource("BoxMesh_252jx")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LedgeHanger" index="1"]
+transform = Transform3D(0.99985397, -0.017085943, 0, 0.017085943, 0.99985397, 0, 0, 0, 1, -0.95873976, 18.744143, -0.7459264)
+shape = SubResource("ConvexPolygonShape3D_kp5la")
+
+[node name="CollisionShape3D" parent="LedgeHanger" index="2"]
+visible = false
+disabled = true
