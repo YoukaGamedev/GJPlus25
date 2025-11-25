@@ -12,7 +12,6 @@ var win_scene := preload("res://scenes/ui/win_screen.tscn")
 var pause_scene := preload("res://scenes/ui/pause_screen.tscn")
 var settings_screen = preload("res://scenes/ui/settings_screen.tscn").instantiate()
 var hud = preload("res://scenes/ui/hud.tscn").instantiate()
-
 var loseSound := preload("res://assets/audio/negative_beeps-6008.mp3")
 var winSound := preload("res://assets/audio/success-fanfare-trumpets-6185.mp3")
 
@@ -30,13 +29,6 @@ func _ready():
 		push_warning("UI Layer belum dibuat! Buat CanvasLayer dengan group 'hud'.")
 	
 	# Pause Screen
-	pause_screen_instance = pause_scene.instantiate()
-	ui_layer.add_child(pause_screen_instance)
-	pause_screen_instance.visible = false
-
-	ui_layer.add_child(settings_screen)
-
-	print("Pause Screen sudah dibuat di HUD")
 
 # GameManager.gd (autoload)
 func set_time_scale(value: float):
@@ -54,6 +46,12 @@ func play_bgm(stream: AudioStream):
 
 func _process(delta):
 	if Input.is_action_just_pressed("Pause") and not is_game_over:
+		if not pause_screen_instance:
+			pause_screen_instance = pause_scene.instantiate()
+			ui_layer.add_child(pause_screen_instance)
+			ui_layer.add_child(settings_screen)
+			print("Pause Screen sudah dibuat di HUD")
+		
 		if pause_screen_instance:
 			pause_screen_instance.show_pause()
 			bgm.stop()
@@ -70,9 +68,10 @@ func game_over():
 
 
 func _show_game_over():
+	set_time_scale(1)
 	var screen = game_over_scene.instantiate()
 	ui_layer.add_child(screen)
-	set_time_scale(1)
+	screen.show_game_over()
 	bgm.stop()
 	await get_tree().create_timer(1)
 	play_sfx(loseSound)
@@ -91,9 +90,10 @@ func level_complete():
 
 
 func _show_win():
+	set_time_scale(0)
 	var screen = win_scene.instantiate()
 	ui_layer.add_child(screen)
-	set_time_scale(0)
+	screen.show_win()
 	bgm.stop()
 	await get_tree().create_timer(1)
 	play_sfx(winSound)

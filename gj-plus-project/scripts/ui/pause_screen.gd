@@ -42,7 +42,6 @@ func show_pause(): # pause dunia
 	GameManager.set_time_scale(0) 
 	visible = true
 	play_sfx(optionopen)
-	#animation_player.play("open")
 
 
 # =====================================
@@ -51,10 +50,10 @@ func show_pause(): # pause dunia
 func _on_resume_pressed():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	bgm.play()
+	queue_free()
+	settings_screen.queue_free()
 
 
 # =====================================
@@ -63,10 +62,10 @@ func _on_resume_pressed():
 func _on_restart_pressed():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("level_1")
+	queue_free()
+	settings_screen.queue_free()
 
 # =====================================
 #   Buka Settings
@@ -86,10 +85,9 @@ func _on_settings_pressed():
 func _on_mainmenu_pressed():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("main_menu")
+	queue_free()
 
 
 func _on_resume_mouse_entered() -> void:

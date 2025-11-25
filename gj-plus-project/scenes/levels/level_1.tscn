@@ -201,7 +201,7 @@ transform = Transform3D(1.5285484e-14, 3.496911e-07, -8, 8, -3.496911e-07, 0, -3
 transform = Transform3D(1, 0, 0, 0, 0.81564313, 0.5785554, 0, -0.5785554, 0.81564313, 0, 2.6743002, -281.89307)
 
 [node name="Player" parent="." groups=["game_manager"] instance=ExtResource("2_6iamk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 78.44696, -61.489082)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6174831, -302.59967)
 
 [node name="TsunamiWater" parent="." instance=ExtResource("5_6761a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -76.326416, 0)

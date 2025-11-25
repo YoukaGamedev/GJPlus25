@@ -9,7 +9,7 @@ var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
 var hover := preload("res://assets/audio/hover.mp3")
 
 func _ready():
-	visible = true
+	visible = false
 	
 	# Connect tombol
 	retry_button.pressed.connect(_on_retry_pressed)
@@ -29,8 +29,6 @@ func show_win():
 func _on_retry_pressed():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("level_1")
 

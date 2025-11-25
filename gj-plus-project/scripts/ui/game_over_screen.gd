@@ -9,7 +9,7 @@ var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
 var hover := preload("res://assets/audio/hover.mp3")
 
 func _ready():
-	visible = true
+	visible = false
 
 	# Sambungkan tombol
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -24,25 +24,22 @@ func play_sfx(stream: AudioStream):
 
 func show_game_over():
 	visible = true    # tampilkan overlay
-	#animation_player.play("open")
 
 
 func _on_restart_pressed():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("level_1")
+	queue_free()
 
 
 func _on_main_menu_pressed() -> void:
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
 	LoadingManager.change_scene("main_menu")
+	queue_free()
 
 
 func _on_restart_mouse_entered() -> void:
