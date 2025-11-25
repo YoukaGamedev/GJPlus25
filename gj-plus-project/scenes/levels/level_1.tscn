@@ -50,7 +50,7 @@ size = Vector3(50, 100, 800)
 data = PackedVector3Array(-25, 50, 400, 25, 50, 400, -25, -50, 400, 25, 50, 400, 25, -50, 400, -25, -50, 400, 25, 50, -400, -25, 50, -400, 25, -50, -400, -25, 50, -400, -25, -50, -400, 25, -50, -400, 25, 50, 400, 25, 50, -400, 25, -50, 400, 25, 50, -400, 25, -50, -400, 25, -50, 400, -25, 50, -400, -25, 50, 400, -25, -50, -400, -25, 50, 400, -25, -50, 400, -25, -50, -400, 25, 50, 400, -25, 50, 400, 25, 50, -400, -25, 50, 400, -25, 50, -400, 25, 50, -400, -25, -50, 400, 25, -50, 400, -25, -50, -400, 25, -50, 400, 25, -50, -400, -25, -50, -400)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6ha0"]
-albedo_color = Color(0.7553861, 0.75538605, 0.75538605, 1)
+albedo_color = Color(0.851769, 0.8517689, 0.85176885, 1)
 albedo_texture = ExtResource("15_np2pn")
 uv1_scale = Vector3(3, 1, 1)
 uv1_offset = Vector3(0, 0, 1)
@@ -94,7 +94,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6015149e-05, 0, 183.19196)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7904632, 0, 139.98798)
 
 [node name="Building7" parent="Buildings" instance=ExtResource("8_np2pn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.790479, 0, 318.88797)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.790479, -0.4002757, 318.88797)
 
 [node name="Building5" parent="Buildings" instance=ExtResource("9_v6ha0")]
 transform = Transform3D(1, -3.5709917e-08, 7.625886e-09, 3.5709917e-08, 0.91277003, -0.40847385, 7.625886e-09, 0.40847385, 0.91277003, -7.973382e-06, 0, 91.20486)
@@ -181,10 +181,10 @@ mesh = SubResource("PlaneMesh_bahl2")
 [node name="Interior" type="Node3D" parent="."]
 
 [node name="LightWay" parent="Interior" instance=ExtResource("16_mkypq")]
-transform = Transform3D(-2.6226832e-07, 0, 6, 0, 6, 0, -6, 0, -2.6226832e-07, 0, 0, -270.84625)
+transform = Transform3D(-2.6226832e-07, 0, 6, 0, 6, 0, -6, 0, -2.6226832e-07, 2, 0, -270.84625)
 
 [node name="LightWay2" parent="Interior" instance=ExtResource("16_mkypq")]
-transform = Transform3D(-2.6226834e-07, 0, 6.0000005, 0, 6, 0, -6.0000005, 0, -2.6226834e-07, 0, -0.2416811, -253.46931)
+transform = Transform3D(-2.6226834e-07, 0, 6.0000005, 0, 6, 0, -6.0000005, 0, -2.6226834e-07, 2, -0.2416811, -253.46931)
 
 [node name="Cycle" parent="Interior" instance=ExtResource("17_ndtll")]
 transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, -276.8009)

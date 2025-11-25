@@ -51,15 +51,14 @@ func show_settings():
 func hide_settings():
 	GameManager.set_time_scale(1)
 	play_sfx(click)
-	#animation_player.play("close")
-	#await animation_player.animation_finished
 	visible = false
+	GameManager.bgm.play()
 	_save_settings()
 
 # Helper: ubah nilai slider 0 → 1 menjadi dB aman: -60 dB → -6 dB
 func safe_linear_to_db(value: float) -> float:
 	var min_db := -60.0  # mute
-	var max_db := -6.0   # volume aman, tidak terlalu keras
+	var max_db := 0.0   # volume aman, tidak terlalu keras
 	return lerp(min_db, max_db, clamp(value, 0.0, 1.0))
 
 # ============= FUNGSI VOLUME ==================

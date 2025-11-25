@@ -45,7 +45,7 @@ func play_bgm(stream: AudioStream):
 	bgm.play()
 
 func _process(delta):
-	if Input.is_action_just_pressed("Pause") and not is_game_over:
+	if Input.is_action_just_pressed("Pause"):
 		if not pause_screen_instance:
 			pause_screen_instance = pause_scene.instantiate()
 			ui_layer.add_child(pause_screen_instance)
@@ -68,7 +68,7 @@ func game_over():
 
 
 func _show_game_over():
-	set_time_scale(1)
+	set_time_scale(0)
 	var screen = game_over_scene.instantiate()
 	ui_layer.add_child(screen)
 	screen.show_game_over()

@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var rise_speed: float = 0.3
+@export var rise_speed: float = 0.7
 @export var start_delay: float = 10.0
 @export var start_height: float = -5.0
 

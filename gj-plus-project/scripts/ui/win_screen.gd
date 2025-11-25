@@ -8,13 +8,17 @@ extends Control
 var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
 var hover := preload("res://assets/audio/hover.mp3")
 
+var pause
+var settings
+
 func _ready():
 	visible = false
 	
 	# Connect tombol
 	retry_button.pressed.connect(_on_retry_pressed)
 	next_button.pressed.connect(_on_next_pressed)
-
+	pause = get_tree().get_first_node_in_group("pause")
+	settings = get_tree().get_first_node_in_group("settings")
 	# Listen sinyal dari GameManager
 	GameManager.level_completed.connect(show_win)
 
@@ -31,6 +35,9 @@ func _on_retry_pressed():
 	play_sfx(click)
 	visible = false
 	LoadingManager.change_scene("level_1")
+	#pause.queue_free()
+	#settings.queue_free()
+	queue_free()
 
 
 func _on_next_pressed():

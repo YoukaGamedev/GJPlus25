@@ -7,6 +7,8 @@ extends Control
 
 var click := preload("res://assets/audio/casual-click-pop-ui-3-262120.mp3")
 var hover := preload("res://assets/audio/hover.mp3")
+var pause
+var settings
 
 func _ready():
 	visible = false
@@ -14,7 +16,10 @@ func _ready():
 	# Sambungkan tombol
 	restart_button.pressed.connect(_on_restart_pressed)
 	main_menu_button.pressed.connect(_on_main_menu_pressed)
-
+	
+	pause = get_tree().get_first_node_in_group("pause")
+	settings = get_tree().get_first_node_in_group("settings")
+	
 	# Dengarkan sinyal dari GameManager
 	GameManager.player_died.connect(show_game_over)
 
@@ -31,6 +36,8 @@ func _on_restart_pressed():
 	play_sfx(click)
 	visible = false
 	LoadingManager.change_scene("level_1")
+	#pause.queue_free()
+	#settings.queue_free()
 	queue_free()
 
 
@@ -39,6 +46,8 @@ func _on_main_menu_pressed() -> void:
 	play_sfx(click)
 	visible = false
 	LoadingManager.change_scene("main_menu")
+	#pause.queue_free()
+	#settings.queue_free()
 	queue_free()
 
 

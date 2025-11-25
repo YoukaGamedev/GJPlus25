@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwyik4rlxe1us" path="res://scripts/objects/ledge_hanger.gd" id="1_w7ccq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17ohf"]
+albedo_color = Color(0.8696621, 0.090505935, 0, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_f76cw"]
 _surfaces = [{
